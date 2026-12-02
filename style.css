@@ -471,7 +471,7 @@ a.fRow:hover{color:var(--blue)}a.fRow:hover .fi{fill:var(--blue)}
 .shopimg{aspect-ratio:1/1}
 /* Papers we print – visual cards */
 .pcards{display:grid;gap:16px;margin-top:24px}
-@media(min-width:900px){.pcards{grid-template-columns:1fr 1fr;align-items:start}.pcards .pcard:last-child{grid-row:span 2;grid-column:2;grid-row-start:1}}
+@media(min-width:900px){.pcards{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-items:start}.pcards .pcard:last-child{grid-row:1 / span 2;grid-column:2}}
 .pcard{background:#fff;border-radius:22px;padding:24px 20px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25);border:1px solid #efebe2}
 .pcard h3{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .pcard>p{color:#55524c;font-size:15px;margin-top:4px}
