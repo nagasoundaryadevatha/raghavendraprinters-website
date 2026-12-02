@@ -1,0 +1,41 @@
+/* Raghavendra Printers – admin editor (only appears for the logged-in admin) */
+html.rp-wait #site{visibility:hidden}
+#rp-admin-link{position:fixed;left:18px;bottom:18px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#rp-modal{position:fixed;inset:0;z-index:1000;background:rgba(17,17,17,.6);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Inter Tight",system-ui,sans-serif}
+#rp-modal .rp-card{background:#FAF8F3;color:#111;width:100%;max-width:400px;border-radius:22px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#rp-modal h2{font-size:28px;font-weight:600;letter-spacing:-.03em;margin:0 0 6px;line-height:1.1}
+#rp-modal p{margin:0 0 16px;color:#55524c;font-size:15px;line-height:1.5}
+#rp-modal form{display:flex;flex-direction:column;gap:16px}
+#rp-modal label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#8a8780}
+#rp-modal input{font:inherit;font-size:17px;letter-spacing:0;text-transform:none;color:#111;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid #111;border-radius:0;background:transparent}
+#rp-modal input:focus{outline:none;border-bottom:2px solid #2f6f9a}
+.rp-err{color:#C0005F!important;font-weight:600;margin:-4px 0 0!important}
+.rp-row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.rp-col{display:flex;flex-direction:column;gap:10px}
+.rp-btn{font:500 15px "Inter Tight",system-ui,sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid #111;background:#fff;color:#111;cursor:pointer}
+.rp-btn.rp-primary{background:#111;color:#fff}
+.rp-btn:disabled{opacity:.6;cursor:wait}
+.rp-btn:focus-visible{outline:2px solid #2f6f9a;outline-offset:2px}
+#rp-bar{position:fixed;left:0;right:0;top:0;z-index:900;background:#FFE600;color:#111;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-family:"Inter Tight",system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#rp-bar .rp-title{font-weight:600;font-size:14px;flex:1 1 220px}
+#rp-bar .rp-actions{display:flex;gap:8px}
+#rp-bar .rp-status{flex-basis:100%;font-size:13px}
+#rp-bar .rp-status:empty{display:none}
+body.rp-editing{padding-top:96px}
+body.rp-editing #hdr{top:96px;position:absolute}
+body.rp-editing [data-rp-ce]{outline:1.5px dashed rgba(47,111,154,.8);outline-offset:2px;border-radius:3px;cursor:text}
+body.rp-editing [data-rp-ce]:focus{outline:2px solid #FFE600;background:rgba(255,230,0,.15)}
+body.rp-editing .rp-media{outline:3px dashed #FFE600;outline-offset:-3px;cursor:pointer}
+body.rp-editing .flow,body.rp-editing .popRow,body.rp-editing .multi{scroll-snap-type:none!important}
+body.rp-editing .sc{position:relative!important;transform:none!important;filter:none!important}
+body.rp-editing .flip-in{transform:none!important;height:auto!important;display:flex;flex-direction:column;gap:8px}
+body.rp-editing .flip{height:auto!important}
+body.rp-editing .flip-face{position:static!important;transform:none!important}
+body.rp-editing .flip-in>img{height:260px!important}
+body.rp-editing .masonry figcaption{opacity:1;transform:none}
+.rp-item{position:relative}
+.rp-wrap{display:inline-block;position:relative;flex:none}
+.rp-del{position:absolute;top:6px;right:6px;z-index:5;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:#C0005F;color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.rp-add{display:block;width:100%;margin:14px 0;min-height:48px;border:2px dashed #2f6f9a;border-radius:14px;background:#eef4f8;color:#111;font:600 15px "Inter Tight",system-ui,sans-serif;cursor:pointer}
+.dark .rp-add{background:#1c1c1c;color:#fff;border-color:#8fc3e6}
+#rp-linkbtn{position:absolute;z-index:950;background:#FFE600;border-color:#111;min-height:36px;padding:4px 14px;font-size:14px}
