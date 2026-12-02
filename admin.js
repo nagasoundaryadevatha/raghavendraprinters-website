@@ -35,14 +35,28 @@
   // ---------- load the saved page for everyone ----------
   function loadSaved() {
     if (!READY || !site) { reveal(); return Promise.resolve(); }
-    return fetch(BASE + '/rest/v1/pages?slug=eq.' + encodeURIComponent(PAGE) + '&select=html', {
+    var CK = 'rp_page_' + PAGE, done = false;
+    function apply(html) {
+      if (!html) return;
+      var box = document.createElement('div'); box.innerHTML = html; clean(box);
+      site.innerHTML = box.innerHTML;
+    }
+    function cached() { try { return localStorage.getItem(CK); } catch (e) { return null; } }
+    function remember(html) { try { localStorage.setItem(CK, html || ''); } catch (e) {} }
+    var net = fetch(BASE + '/rest/v1/pages?slug=eq.' + encodeURIComponent(PAGE) + '&select=html', {
       headers: { apikey: C.anonKey, Authorization: 'Bearer ' + C.anonKey }
-    }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
-      if (rows && rows[0] && rows[0].html) {
-        var box = document.createElement('div'); box.innerHTML = rows[0].html; clean(box);
-        site.innerHTML = box.innerHTML;
-      }
-    }).catch(function () {}).then(function () { reveal(); addEditButton(); });
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+      if (!rows) { if (!done) apply(cached()); return; }   // error: use the last saved copy
+      var html = rows[0] && rows[0].html ? rows[0].html : '';
+      remember(html);                          // next visit starts with this at once
+      if (!done) apply(html);                  // arrived in time: show it now
+    }).catch(function () { if (!done) apply(cached()); });
+    // never keep visitors waiting: after 0.7 s start with the last saved copy (or the built-in page)
+    var wait = new Promise(function (res) { setTimeout(function () {
+      if (!done) { var c = cached(); if (c) apply(c); }
+      res();
+    }, 700); });
+    return Promise.race([net, wait]).then(function () { done = true; reveal(); addEditButton(); });
   }
 
   // ---------- edit button: only shown to a logged-in admin, never to customers ----------
